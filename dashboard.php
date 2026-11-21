@@ -12,17 +12,48 @@
         header("Location: loginpage.php?message=".urlencode($message));
         exit();
     }
-    include 'navigation.php';
-    require 'database_connection.php';
+    require 'navigation.php';
+    require 'database_connection.php';?>
+    <h1>WELCOME <?php echo $_SESSION['fullname'] ?></h1>
+    <?php
     $user_id = $_SESSION['user_id'];
-    $sql = "SELECT course_code, units, score, level, semester FROM courses WHERE user_id=? 
-    ORDER BY level, semester";
-    $stmt = mysqli_prepare($conn,$sql);
-    mysqli_stmt_bind_param($stmt,"i",$user_id);
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
+    require 'filterlogic.php';
     $current_level = "";
     $current_semester = "";
+    $sqlfilter = "SELECT DISTINCT level FROM courses WHERE user_id=? 
+    ORDER BY level";
+    $stmtfilter = mysqli_prepare($conn,$sqlfilter);
+    mysqli_stmt_bind_param($stmtfilter,"i",$user_id);
+    mysqli_stmt_execute($stmtfilter);
+    $resultfilter = mysqli_stmt_get_result($stmtfilter);
+    $levels = [];
+    while($row = mysqli_fetch_assoc($resultfilter)){
+        $levels[] = $row['level'];
+    }
+    ?>
+    <form method="GET" action="filterlogic.php">
+    <label for="level">Level</label>
+    <select name="level" id="level">
+    <option value="">--Choose Level--</option>
+    <?php foreach($levels as $level){ ?>
+        <option value="<?php echo $level?>"><?php echo $level?></option>
+    <?php
+    }?>
+    </select>
+    </form>
+    <form method="GET" action="filterlogic.php">
+    <label for="semester">Semester</label>
+    <select name="semester" id="semester">
+    <option value="">--Choose Semester--</option>
+    <option value="First">First</option>
+    <option value="Second">Second</option>
+    </select>
+    </form>
+    <?php
+    if(mysqli_num_rows($result) == 0){
+        echo "No Courses added yet";
+    }
+    else{
     while($row = mysqli_fetch_assoc($result)){
         if($row['level'] != $current_level || $row['semester']!= $current_semester){
             if($current_level !== "" && $current_semester !== ""){?>
@@ -56,8 +87,12 @@
     if($current_level !== ""){ ?>
             </tbody></table>
     <?php
-        } 
-    } ?>
+        }
+    else{?>
+            <p>No Courses Added</p>
+        <?php 
+        }
+    } 
+    }?>
     </body>
 </html>
-

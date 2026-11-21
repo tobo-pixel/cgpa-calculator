@@ -9,12 +9,13 @@ $sql = "INSERT INTO users(fullname, username, hashed_password) VALUES(?, ?, ?)";
 $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, "sss", $fullname, $username, $password);
 if(mysqli_stmt_execute($stmt)){
-    header("Location: dashboard.php");
+    $errmessage = "Account successfully created";
+    header("Location: loginpage.php?errmessage". urlencode($errmessage));
     exit();
 }
 else{ 
     $errmessage = "Error: " . mysqli_stmt_error($stmt);
-    header("Location: signuppage.php?message=" . urlencode($errmessage));
+    header("Location: signuppage.php?errmessage=" . urlencode($errmessage));
     exit();
     }
 
