@@ -1,32 +1,78 @@
-<form method="GET" action="addcourselogic.php">
+<?php 
+$input_received = false;
+require 'addcourselogic.php';
+$message = "";?>
+<p><?php echo $message ?></p>
+<?php
+if (!$input_received){
+?>
+<form method="GET">
     <label for="level">Level: </label>
-    <input name="level" id="level">
+    <select name="level" id="level">
+        <option value="">--Pick Level--</option>
+        <option value="100">100 Level</option>
+        <option value="200">200 Level</option>
+        <option value="300">300 Level</option>
+        <option value="400">400 Level</option>
+        <option value="500">500 Level</option>
+        <option value="600">600 Level</option>
+    </select>
     <label for="semester">Semester: </label>
-    <input name="semester" id="semester">
+    <select name="semester" id="semester">
+        <option value="">--Pick Semester--</option>
+        <option value="First">First Semester</option>
+        <option value="Second">Second</option>
+    </select>
+    <label for="courses">Number of Courses</label>
+    <input name="courses" id="courses">
     <button type="submit">Submit</button>
 </form>
 <?php
-require 'addcourselogic.php';
-$message = "";
-?>
-<p><?php echo $message ?></p>
+}
+else{?>
+<form method="GET" action="">
+    <?php for($n=0;$n<$courses;$n++){ ?>
+        <label for="courseCode"><?php echo ($n+1) . ". "  ?>Course Code</label>
+        <input type="text" id="courseCode" name="courseCode[]" required>
+        <label for="units">Units</label>
+        <input type="number" id="units" name="units[]" required>
+        <label for="score">Score(over 100)</label>
+        <input type="number" id="score" name="score[]" min="0" max="100">
 <?php
-$highest_level = 0;
-$level_semester = [];
-while($row = mysqli_fetch_assoc($result)){
-    if($row['level'] > $highest_level){
-        $highest_level = $row['level'];
-        $level_semester[$row['semester']] = $row['level'];
+    }?>
+    <button type="submit">Add Courses</button>
+</form>
+<?php
+}
+if (isset($_GET['courseCode']) && isset($_GET['units'])){
+    $empty =false;
+    $duplicate = false;
+    $courseCodes = $_GET['courseCode'];
+    $units = $_GET['units'];
+    $scores = $_GET['scores'];
+    for($n=0;$n<count($courseCodes);$n++){
+        if(empty(trim($courseCodes[$n])) || empty($units)){
+            echo "Please fill all Course Codes and Units";
+            $empty = true;
+            break;
+        }
+        for($i=0;$i<count($courseCodes);$n++){
+            if(trim($courseCodes[$n]) == trim($courseCodes[$i])){
+                $duplicate = true;
+                echo "Duplicate Course found: " . $courseCodes[$n]; 
+            }
+        }
     }
-    
-}
-$diff = $level - $highest_level;
-if($diff >= 200){
-    echo "<script>alert('You skipped some level(s)\nYour CGPA will only include the courses you've added, so add it when you can')</script>";
-}
-if ($semester == "Second" && ($level_semester["First"] == $level)){
-    $message = "You must add first semester courses before adding second semester";
-}
-else{
-    
+    if (!$empty && !$duplicate){
+        $user_id = $_SESSION['user_id'];
+        $sql = "INSERT INTO courses (user_id,course_code,units,score,level,semester) VALUES(?,?,?,?,?,?)";
+        $stmt = mysqli_prepare($conn,$sql);
+        mysqli_stmt_bind_param($sql,"isidss",$user_id,$courseCode,$unit,$score,$level,$semester);
+        for($n=0;$n<count($courseCodes);$n++){
+            $courseCode = $courseCodes[$n];
+            $unit = $units[$n];
+            $score = $scores[$n];
+            mysqli_stmt_execute($stmt);
+        }
+    }
 }
