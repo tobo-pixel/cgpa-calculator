@@ -71,7 +71,12 @@ if (isset($_GET['courseCode']) && isset($_GET['units'])){
         for($n=0;$n<count($courseCodes);$n++){
             $courseCode = $courseCodes[$n];
             $unit = $units[$n];
-            $score = $scores[$n];
+            if($scores[$n] === "" || $scores[$n] === null){
+                $score = null;
+            }
+            else{
+                $score = (float) $scores[$n];
+            }
             mysqli_stmt_execute($stmt);
         }
     }
