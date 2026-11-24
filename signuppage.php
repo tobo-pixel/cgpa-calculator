@@ -9,12 +9,17 @@
             $errmessage = $_GET['errmessage'];
         } ?>
         <form method="POST" action="signup.php">
-            <label for="fullname">Fullname: </label>
-            <input type="text" name="fullname" placeholder="e.g John Michael">
+            <label for="lastname">Lastname: </label>
+            <input type="text" name="lastname" placeholder="e.g John" required>
+            <label for="firstname">First name: </label>
+            <input type="text" name="firstname" placeholder="e.g David" required>
+            <label for="middlename">Middle name: </label>
+            <input type="text" name="middlename" placeholder="e.g Michael">
             <label for="username">Username: </label>
-            <input type="text" name="username" placeholder="e.g John">
+            <input type="text" name="username" placeholder="e.g John123(This is what you use to login)" required>
             <label for="password">Password: </label>
-            <input type="password" name="password">
+            <input type="password" name="password" required>
+            <button type="submit">Sign Up</button>
             <p><?php echo $errmessage ?></p>
         </form>
     </body>

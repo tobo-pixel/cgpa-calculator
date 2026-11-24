@@ -1,3 +1,4 @@
+<?php session_start() ?>
 <!DOCTYPE html>
 <html>
     <head>
@@ -5,7 +6,7 @@
     </head>
     <body>
     <header>Logged in as <?php echo $_SESSION['fullname'] ?></header>
-    <h1>Welcome back <?php echo $_SESSION['username'] ?></h1>
+    <h1>Welcome <?php echo $_SESSION['username'] ?></h1>
     <?php
     if(!isset($_SESSION['username']) || !isset($_SESSION['user_id']) || !isset($_SESSION['fullname'])){
         $message = "Please Login first";
@@ -14,7 +15,6 @@
     }
     require 'navigation.php';
     require 'database_connection.php';?>
-    <h1>WELCOME <?php echo $_SESSION['fullname'] ?></h1>
     <?php
     $user_id = $_SESSION['user_id'];
     require 'filterlogic.php';

@@ -1,10 +1,14 @@
 <?php
+session_start();
 require 'database_connection.php';
 if (!empty($_GET['level']) && !empty($_GET['semester']) && isset($_GET['courses'])){
+$_SESSION['level'] = $_GET['level'];
+$_SESSION['semester'] = $_GET['semester'];
+$_SESSION['courses'] = $_GET['courses'];
 $input_received = true;
-$level = $_GET['level'];
-$semester = $_GET['semester'];
-$courses = $_GET['courses'];
+$level = $_SESSION['level'];
+$semester = $_SESSION['semester'];
+$courses = (int) $_SESSION['courses'];
 $sql = "SELECT level, semester FROM courses WHERE user_id=?
 ORDER BY level, semester";
 $user_id = $_SESSION['user_id'];
@@ -23,13 +27,22 @@ while($row = mysqli_fetch_assoc($result)){
 }
 $exists = false;
 if ($semester == "Second"){
+    if(empty($level_semester)){ 
+        $message = "You must add first semester courses before adding second semester";?>
+        <p><?php echo $message ?></p>
+        <?php
+        $input_received = false;
+    }
+    else{
     foreach($level_semester["First"] as $value){
         if($level == $value){
             $exists = true;
         }
     }
     if (!$exists){
-        $message = "You must add first semester courses before adding second semester";
+        $message = "You must add first semester courses before adding second semester";?>
+        <p><?php echo $message ?></p>
+        <?php
         $input_received = false;
     }
     else{
@@ -38,5 +51,6 @@ if ($semester == "Second"){
             echo "<script>alert('You skipped some level(s)\nYour CGPA will only include the courses you've added, so add it when you can')</script>";
         }
     }
+}
 }
 }

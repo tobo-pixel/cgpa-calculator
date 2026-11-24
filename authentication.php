@@ -3,8 +3,8 @@ session_start();
 
 require 'database_connection.php';
 
-$username = $_POST["username"];
-$password = password_hash($_POST["password"], PASSWORD_DEFAULT);
+$username = trim($_POST["username"]);
+$password = trim($_POST["password"]);
 
 $sql = "SELECT * FROM users WHERE username = ?";
 $stmt = mysqli_prepare($conn, $sql);
@@ -15,7 +15,7 @@ $user = mysqli_fetch_assoc($result);
 if($user){
     if(password_verify($password, $user['hashed_password'])){
         $_SESSION['username'] = $user['username'];
-        $_SESSION['fullname'] = $user['fullname'];
+        $_SESSION['fullname'] = trim($user['lastname'] . " " . $user['firstname'] . " " . $user['middlename']);
         $_SESSION['user_id'] = $user['user_id'];
         header("Location: dashboard.php");
         exit();

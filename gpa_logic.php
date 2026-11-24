@@ -1,14 +1,16 @@
 <?php 
+session_start();
 function cgpa($user_id){
+    require 'database_connection.php';
     $totalUnits = 0;
     $totalGP = 0;
     $user_id = $_SESSION['user_id'];
-    $sql = "SELECT units, score WHERE user_id=?";
+    $sql = "SELECT units, score FROM courses WHERE user_id=?";
     $stmt = mysqli_prepare($conn,$sql);
-    mysqli_stmt_bind_param($stmt,"id",$user_id);
+    mysqli_stmt_bind_param($stmt,"i",$user_id);
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
-    for($row = mysqli_fetch_assoc($result)) {
+    while($row = mysqli_fetch_assoc($result)) {
         if ($row['score'] === null){ continue; }
         else{
         if($row['score'] > 70){$gradePoint = 5;}
@@ -22,6 +24,6 @@ function cgpa($user_id){
         }
     }
     $cgpa = $totalGP/$totalUnits;
-    echo "CGPA: " . (number_format($cgpa,2)) . "/5.0";
+    return "CGPA: " . (number_format($cgpa,2)) . "/5.0";
 }
 ?>
