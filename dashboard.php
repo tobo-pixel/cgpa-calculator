@@ -31,9 +31,9 @@
         $levels[] = $row['level'];
     }
     ?>
-    <form method="GET" action="filterlogic.php">
+    <form method="GET">
     <label for="level">Level</label>
-    <select name="level" id="level">
+    <select name="level" id="level" onchange="this.form.submit()">
     <option value="">--Choose Level--</option>
     <?php foreach($levels as $level){ ?>
         <option value="<?php echo $level?>"><?php echo $level?></option>
@@ -41,9 +41,9 @@
     }?>
     </select>
     </form>
-    <form method="GET" action="filterlogic.php">
+    <form method="GET" action="">
     <label for="semester">Semester</label>
-    <select name="semester" id="semester">
+    <select name="semester" id="semester" onchange="this.form.submit()">
     <option value="">--Choose Semester--</option>
     <option value="First">First</option>
     <option value="Second">Second</option>
@@ -54,6 +54,7 @@
         echo "No Courses added yet";
     }
     else{
+        require 'grade.php';
     while($row = mysqli_fetch_assoc($result)){
         if($row['level'] != $current_level || $row['semester']!= $current_semester){
             if($current_level !== "" && $current_semester !== ""){?>
@@ -61,6 +62,7 @@
                 <br><br>
                 <?php 
             }?>
+            <br><br>
             <table>
             <caption><?php echo ($row['level'])." Level ".($row['semester'])." Semester" ?></caption>
             <thead>
@@ -78,10 +80,11 @@
         }
     ?>
             <tr>
+                <br><br>
                 <td><?php echo htmlspecialchars($row['course_code']) ?></td>
                 <td><?php echo htmlspecialchars($row['units']) ?></td>
                 <td><?php echo htmlspecialchars($row['score']) ?></td>
-                <td><?php  ?></td>
+                <td><?php echo grade(htmlspecialchars($row['score'])) ?></td>
             </tr>
     <?php
     if($current_level !== ""){ ?>

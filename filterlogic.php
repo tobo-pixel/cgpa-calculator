@@ -1,5 +1,5 @@
 <?php
-if(!empty($_GET['level']) && !empty($_GET['semester'])){
+if(!empty($_GET['level']) && empty($_GET['semester'])){
 $sql = "SELECT course_code, units, score, level, semester FROM courses WHERE user_id=? AND level = ? 
     ORDER BY level";
 $level = $_GET['level'];
