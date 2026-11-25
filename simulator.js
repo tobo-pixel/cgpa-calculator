@@ -32,7 +32,5 @@ function updateCGPA(){
         document.getElementById("displayCGPA").textContent = "CGPA: " + cgpa;
     })
 }
-const boxes = document.querySelectorAll(".units, .score");
-boxes.forEach(function (box){
-box.addEventListener("input", updateCGPA);
-});
+const form = document.getElementById("course_form");
+form.addEventListener("input", updateCGPA);
