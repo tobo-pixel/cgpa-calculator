@@ -2,6 +2,8 @@
 <?php 
 session_start();
 require 'navigation.php';
+include 'gpa_logic.php';
+$user_id = $_SESSION['user_id'];
 if(isset($_GET['courses'])){
     $courses = (int) $_GET['courses']?>
     <form method="POST" action="">
@@ -13,7 +15,7 @@ if(isset($_GET['courses'])){
 <?php
     }?>
 </form>
-<p id="displayCGPA">jn</p>
+<p id="displayCGPA">Current CGPA: <?php echo cgpa($user_id)[2] ?></p>
 <?php } 
 else{?>
 <form method="GET" action="">

@@ -56,16 +56,24 @@
     }
     else{
         require 'grade.php';
+        include 'gpa_logic.php';
+        include 'class.php';?>
+        <h2><?php echo "CGPA: " . cgpa($user_id)[2] ?></h2>
+        <h3><?php echo degree(cgpa($user_id)[2]) ?></h3>
+        <?php
     while($row = mysqli_fetch_assoc($result)){
         if($row['level'] != $current_level || $row['semester']!= $current_semester){
             if($current_level !== "" && $current_semester !== ""){?>
                 </tbody></table>
-                <br><br>
+                <h3>Semester GPA: <?php echo semester_gpa($user_id,$current_level,$current_semester) ?></h3>
                 <?php 
+                if($current_level !== $row['level']){?>
+                    <h3><?php echo $current_level . " Level GPA: " . level_gpa($user_id,$current_level) ?></h3>
+                <?php
+                }
             }?>
-            <br><br>
             <table>
-            <caption><?php echo ($row['level'])." Level ".($row['semester'])." Semester" ?></caption>
+            <caption><h3><?php echo ($row['level'])." Level ".($row['semester'])." Semester" ?></h3></caption>
             <thead>
             <tr>
             <th>Course Code</th>
@@ -81,22 +89,23 @@
         }
     ?>
             <tr>
-                <br><br>
                 <td><?php echo htmlspecialchars($row['course_code']) ?></td>
                 <td><?php echo htmlspecialchars($row['units']) ?></td>
                 <td><?php echo htmlspecialchars($row['score']) ?></td>
                 <td><?php echo grade(htmlspecialchars($row['score'])) ?></td>
             </tr>
     <?php
+    }
     if($current_level !== ""){ ?>
-            </tbody></table>
+        </tbody></table>
+        <h3>Semester GPA: <?php echo semester_gpa($user_id,$current_level,$current_semester) ?></h3>
     <?php
         }
     else{?>
             <p>No Courses Added</p>
         <?php 
-        }
-    } 
-    }?>
+        } 
+    }
+    ?>
     </body>
 </html>
