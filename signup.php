@@ -1,17 +1,23 @@
 <?php
 require 'database_connection.php';
 
-$firstname = trim($_POST['firstname']);
+$firstname = strtoupper(trim($_POST['firstname']));
 if (empty($_POST['middlename'])){
     $middlename = null;
 }
 else{
-    $middlename = trim($_POST['middlename']);
+    $middlename = strtoupper(trim($_POST['middlename']));
 }
-$lastname = trim($_POST['lastname']);
-$username = trim($_POST['username']);
+$lastname = strtoupper(trim($_POST['lastname']));
+$username = strtoupper(trim($_POST['username']));
 $password = password_hash(trim($_POST['password']), PASSWORD_DEFAULT);
 
+$sqlselect = "SELECT username FROM users WHERE username=?";
+$stmtselect = mysqli_prepare($conn, $sqlselect);
+mysqli_stmt_bind_param($stmtselect,"s",$username);
+mysqli_stmt_execute($stmtselect);
+$resultselect = mysqli_stmt_get_result($stmtselect);
+if(mysqli_num_rows($resultselect) == 0){
 $sql = "INSERT INTO users(lastname, firstname, middlename, username, hashed_password) VALUES(?, ?, ?, ?, ?)";
 $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, "sssss", $lastname, $firstname, $middlename, $username, $password);
@@ -25,6 +31,8 @@ else{
     header("Location: signuppage.php?errmessage=" . urlencode($errmessage));
     exit();
     }
-
-mysqli_stmt_close($stmt);
-mysqli_close($conn);
+}
+else{
+    $errmessage = "This username already exists\nSet another username";
+    header("Location: signuppage.php?errmessage=" . urlencode($errmessage));
+}

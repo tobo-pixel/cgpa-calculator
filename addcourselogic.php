@@ -1,5 +1,4 @@
 <?php
-session_start();
 require 'database_connection.php';
 if (!empty($_GET['level']) && !empty($_GET['semester']) && isset($_GET['courses'])){
 $_SESSION['level'] = $_GET['level'];
@@ -8,7 +7,7 @@ $_SESSION['courses'] = $_GET['courses'];
 $input_received = true;
 $level = $_SESSION['level'];
 $semester = $_SESSION['semester'];
-$courses = (int) $_SESSION['courses'];
+$courses = (int) strtoupper(trim($_SESSION['courses']));
 $sql = "SELECT level, semester FROM courses WHERE user_id=?
 ORDER BY level, semester";
 $user_id = $_SESSION['user_id'];

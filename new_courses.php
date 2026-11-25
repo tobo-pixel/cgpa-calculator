@@ -1,24 +1,56 @@
 <?php 
 session_start();
 require 'navigation.php';
+require 'database_connection.php';
 $input_received = false;
+$duplicate = null;
 require 'addcourselogic.php';
 if (isset($_POST['courseCode']) && isset($_POST['units'])){
     $empty =false;
     $duplicate = false;
+    $duplicate_index = [];
+    $duplicate_row = [];
     $courseCodes = $_POST['courseCode'];
+    for($n=0;$n<count($courseCodes);$n++){
+        $courseCodes[$n] = strtoupper(trim($courseCodes[$n]));
+    }
     $units = $_POST['units'];
     $scores = $_POST['score'];
+    $sql = "SELECT course_code, level, semester, course_id from courses WHERE user_id=? AND level=? AND semester=?";
+    $stmt = mysqli_prepare($conn,$sql);
+    mysqli_stmt_bind_param($stmt,"iss",$user_id,$level,$semester);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $rows = [];
+    while($row = mysqli_fetch_assoc($result)){
+        $rows[] = $row;
+    }
     for($n=0;$n<count($courseCodes);$n++){
         if(empty(trim($courseCodes[$n])) || empty($units)){
             echo "Please fill all Course Codes and Units";
             $empty = true;
             break;
         }
-        for($i=0;$i<count($courseCodes);$i++){
-            if((trim($courseCodes[$n]) == trim($courseCodes[$i])) && ($n !== $i)){
+        foreach($rows as $row){
+            if($level == $row['level'] && $semester == $row['semester'] && $courseCodes[$n] == $row['course_code'] ){
+                if(in_array($row['course_id'],$duplicate_row)){
+                    continue;
+                }
+                echo $row['course_code'] . " already exists for ". $row['semester'] ." Semester";
                 $duplicate = true;
-                echo "Duplicate Course found: " . $courseCodes[$n]; 
+                $duplicate_row[] = $row['course_id'];
+            }
+        }
+        for($i=0;$i<count($courseCodes);$i++){
+            if(strtoupper(trim($courseCodes[$n])) == strtoupper(trim($courseCodes[$i])) && ($n !== $i)){
+                if(in_array($n,$duplicate_index)){
+                    continue;
+                }
+                $duplicate = true;
+                echo "Duplicate Course: " . strtoupper(trim($courseCodes[$n])); 
+                $duplicate_index[] = $i;?>
+                <br>
+                <?php
             }
         }
     }
@@ -44,9 +76,9 @@ if (isset($_POST['courseCode']) && isset($_POST['units'])){
     <?php }
     $input_received = false;
 }
-if (!$input_received){
+if (!$input_received && !$duplicate){
 ?>
-<form method="GET">
+<form method="GET" action="">
     <label for="level">Level: </label>
     <select name="level" id="level" required>
         <option value="">--Pick Level--</option>

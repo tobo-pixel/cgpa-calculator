@@ -8,6 +8,7 @@
     <header>Logged in as <?php echo $_SESSION['fullname'] ?></header>
     <h1>Welcome <?php echo $_SESSION['username'] ?></h1>
     <?php
+    $message = "";
     if(!isset($_SESSION['username']) || !isset($_SESSION['user_id']) || !isset($_SESSION['fullname'])){
         $message = "Please Login first";
         header("Location: loginpage.php?message=".urlencode($message));
@@ -31,24 +32,24 @@
         $levels[] = $row['level'];
     }
     ?>
-    <form method="GET">
+    <form method="GET" action="">
     <label for="level">Level</label>
-    <select name="level" id="level" onchange="this.form.submit()">
+    <select name="level" id="level">
     <option value="">--Choose Level--</option>
     <?php foreach($levels as $level){ ?>
         <option value="<?php echo $level?>"><?php echo $level?></option>
     <?php
     }?>
     </select>
-    </form>
-    <form method="GET" action="">
     <label for="semester">Semester</label>
-    <select name="semester" id="semester" onchange="this.form.submit()">
+    <select name="semester" id="semester">
     <option value="">--Choose Semester--</option>
     <option value="First">First</option>
     <option value="Second">Second</option>
     </select>
+    <button type="submit">Filter</button>
     </form>
+    <p><?php echo $message ?></p>
     <?php
     if(mysqli_num_rows($result) == 0){
         echo "No Courses added yet";
