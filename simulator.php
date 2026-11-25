@@ -1,0 +1,26 @@
+<body>
+<?php 
+session_start();
+require 'navigation.php';
+if(isset($_GET['courses'])){
+    $courses = (int) $_GET['courses']?>
+    <form method="POST" action="">
+    <?php for($n=0;$n<$courses;$n++){ ?>
+        <label for="units"><?php echo ($n+1) .". " ?>Units</label>
+        <input type="number" id="units" class="units" name="units[]" min="0" required>
+        <label for="score">Score(over 100)</label>
+        <input type="number" id="score" class="score" name="score[]" min="0" max="100">
+<?php
+    }?>
+</form>
+<p id="displayCGPA">jn</p>
+<?php } 
+else{?>
+<form method="GET" action="">
+    <label for="courses">Number of courses</label>
+    <input type="text" name="courses" id="courses" min="0" required>
+    <button type="submit">Submit</button>
+</form>
+<?php } ?>
+    <script src="simulator.js"></script>
+</body>

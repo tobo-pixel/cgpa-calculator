@@ -2,7 +2,6 @@
 session_start();
 require 'navigation.php';
 require 'database_connection.php';
-$input_received = false;
 $duplicate = null;
 require 'addcourselogic.php';
 if (isset($_POST['courseCode']) && isset($_POST['units'])){
@@ -71,12 +70,12 @@ if (isset($_POST['courseCode']) && isset($_POST['units'])){
             mysqli_stmt_execute($stmt);
         }
         require 'gpa_logic.php';
-        echo cgpa($user_id);?>
-        <script>alert("<?php echo cgpa($user_id) ?>")</script>
+
+        echo cgpa($user_id)[2];?>
+        <script>alert("<?php echo "CGPA: " . cgpa($user_id)[2] . "/5.0" ?>")</script>
     <?php }
-    $input_received = false;
 }
-if (!$input_received && !$duplicate){
+if (!$duplicate){
 ?>
 <form method="GET" action="">
     <label for="level">Level: </label>
@@ -107,7 +106,7 @@ else{?>
         <label for="courseCode"><?php echo ($n+1) . ". "  ?>Course Code</label>
         <input type="text" id="courseCode" name="courseCode[]" required>
         <label for="units">Units</label>
-        <input type="number" id="units" name="units[]" required>
+        <input type="number" id="units" name="units[]" min="0" required>
         <label for="score">Score(over 100)</label>
         <input type="number" id="score" name="score[]" min="0" max="100">
 <?php
