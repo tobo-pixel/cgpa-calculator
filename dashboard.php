@@ -93,6 +93,12 @@
                 <td><?php echo htmlspecialchars($row['units']) ?></td>
                 <td><?php echo htmlspecialchars($row['score']) ?></td>
                 <td><?php echo grade(htmlspecialchars($row['score'])) ?></td>
+                <?php 
+                $courseCode =  htmlspecialchars($row['course_code']);
+                $units = htmlspecialchars($row['units']);
+                $score = htmlspecialchars($row['score']);?>
+                <td><form method="POST" action="dashboard_buttons.php"><button type="submit" name="edit" value="<?php echo $courseCode . "," . $units . "," . $score . "," . $user_id . "," . $current_level . "," . $current_semester?>">Edit</button></form></td>
+                <td><form method="POST" action="delete_course.php"><button type="submit" name="delete" value="<?php echo $courseCode . "," . $user_id . "," . $current_level . "," . $current_semester?>" onclick="return confirm('Are you sure you want to delete <?php echo $courseCode ?>?')">Delete</button></form></td>
             </tr>
     <?php
     }
