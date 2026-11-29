@@ -1,21 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <title>LOGIN PAGE</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Login page</title>
+        <link rel="stylesheet" href="style.css">
     </head>
-    <body>
+    <body class="inputbody">
         <?php 
         $message = "";
         if(isset($_GET['message'])){
             $message = $_GET['message'];
         } ?>
-        <h2>SIGN IN</h2>
-        <form method="POST" action="authentication.php">
-            <input type="text" name="username" placeholder="&#128100  USERNAME" required>
-            <input type="password" name="password" placeholder="&#123274  PASSWORD" required>
-            <button type="submit">Login</button>
+        <div class="logindetails">
+        <h2>Sign in</h2>
+        <hr>
+        <br>
+        <?php
+        if($message !== ""){?>
+        <p class="errormessage"><?php echo htmlspecialchars($message) ?></p>
+        <?php } ?>
+        <form class="forminputs" method="POST" action="authentication.php">
+            <input type="text" name="username" placeholder="&#128100  Username" class="logintextbox" required>
+            <input type="password" name="password" placeholder="&#123274  Password" class="logintextbox" required>
+            <button class="inputbutton" type="submit">Login</button>
         </form>
-        <p><?php echo htmlspecialchars($message) ?></p>
-        <a href="signuppage.php">Sign up</a>
+        <br>
+        <hr>
+        <p class="purpletext">Don't have an account?<a href="signuppage.php">Sign up</a></p>
+        </div>
     </body>
 </html>

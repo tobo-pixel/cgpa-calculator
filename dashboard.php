@@ -2,10 +2,14 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Homepage</title>
+        <link rel="stylesheet" href="style.css">
     </head>
     <body>
     <header>Logged in as <?php echo $_SESSION['fullname'] ?></header>
+    <hr>
+    <?php require 'navigation.php'; ?>
     <h1>Welcome <?php echo $_SESSION['username'] ?></h1>
     <?php
     $message = "";
@@ -14,7 +18,6 @@
         header("Location: loginpage.php?message=".urlencode($message));
         exit();
     }
-    require 'navigation.php';
     require 'database_connection.php';?>
     <?php
     $user_id = $_SESSION['user_id'];

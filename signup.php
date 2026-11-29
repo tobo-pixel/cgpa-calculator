@@ -1,6 +1,10 @@
 <?php
 require 'database_connection.php';
-
+if(trim($_POST['password']) !== trim($_POST['confirmpassword'])){
+$errmessage = "Passwords do not match";
+header("Location: signuppage.php?errmessage=" . urlencode($errmessage));
+exit();
+}
 $firstname = strtoupper(trim($_POST['firstname']));
 if (empty($_POST['middlename'])){
     $middlename = null;
@@ -27,12 +31,13 @@ if(mysqli_stmt_execute($stmt)){
     exit();
 }
 else{ 
-    $errmessage = "Error: " . mysqli_stmt_error($stmt);
+    error_log("Couldn't Add User: " . mysqli_stmt_error($stmt));
+    $errmessage = "Database error: couldn't add user";
     header("Location: signuppage.php?errmessage=" . urlencode($errmessage));
     exit();
     }
 }
 else{
-    $errmessage = "This username already exists\nSet another username";
+    $errmessage = "This username already exists";
     header("Location: signuppage.php?errmessage=" . urlencode($errmessage));
 }

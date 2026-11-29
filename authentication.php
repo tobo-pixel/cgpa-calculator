@@ -21,13 +21,13 @@ if($user){
         exit();
     }
     else{
-        $message = "Wrong Password";
+        $message = "Invalid username or password";
         header("Location: loginpage.php?message=" . urlencode($message));
         exit();
         }
 }
 else{
-    $message = "User not found";
+    $message = "Invalid username or password";
     header("Location: loginpage.php?message=" . urlencode($message));
     exit();
 }
