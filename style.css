@@ -1,13 +1,3 @@
- @media (min-width: 768px) {
-nav{width: 100%;background-color: white;box-sizing: border-box;display: flex;height: 3rem; gap: 5rem;}
-nav a{text-decoration: none;color: black;padding: 0.8rem 0.5rem;border-radius: 12px;display: flex;
-    align-items: center;justify-content: center;text-align: center;;margin-left: auto;}
-nav a:hover{background-color: #5b2bd9;color: white;}
-nav a.active{background-color: #5b2bd9;color: white;}
-header{text-align: right;}
-#logo{margin-left: 3rem;height: 6rem;width: 24rem;}
-.navmenu{display: flex;gap: 6rem;align-items: center;}
-} 
 body{margin: 0.3rem;}
 hr{border: none; border-top: 2px solid #e5e0f2;width: 100%;}
 .inputbody{background-color: #5b2bd9;min-height: 100vh;display: flex;justify-content: center;align-items: center;}
@@ -21,13 +11,66 @@ margin:0 auto; background-color: #f1eff9;border-radius: 20px}
 .logintextbox{border-radius: 8px;height: 1.8rem;}
 .namerow{display: grid;grid-template-columns: 1fr 1fr;gap: 1.3rem;}
 .purpletext{color: #5b2bd9;}
-.errormessage{background: #fee2e2;color: #991b1b;}
+.errormessage{background: #fee2e2;color: #991b1b;border-radius: 10px;width: fit-content;padding: 0.3rem;}
+.successmessage{background: #dcfce7; color: #166534;border-radius: 10px;width: fit-content;padding: 0.3rem;}
+.warningmessage{background-color: #fef3c7;color: #92400e;border-radius: 10px;width: fit-content;padding: 0.3rem;}
 .forminputs{display: grid;gap: 0.8rem;}
-nav{width: 100%;background-color: white;box-sizing: border-box;display: flex;height: 3rem;justify-content: space-between;}
-nav a{text-decoration: none;color: black;padding: 0.8rem 0.5rem;border-radius: 12px;display: flex;
+nav{width: 100%;background-color: #F3EDFF;box-sizing: border-box;display: flex;height: 3rem;justify-content: space-between;border-radius: 12px;}
+nav a{text-decoration: none;color: #5b2bd9;padding: 0.8rem 0.5rem;border-radius: 12px;display: flex;
     align-items: center;justify-content: center;text-align: center;}
 nav a:hover{background-color: #5b2bd9;color: white;}
 nav a.active{background-color: #5b2bd9;color: white;}
 header{text-align: right;}
-#logo{height: 5rem;width: 20rem;}
+#logo{height: 7rem;width: 20rem;}
 .navmenu{display: flex;flex-direction: column;align-items: center;width: 100%;}
+.filterdropdown{position: relative;display: inline-block;}
+.filterdropdown summary{list-style: none;cursor: pointer;background-color: #5b2bd9;color: white;padding: 0.6rem 1rem;border-radius: 12px;font-weight: 600;}
+.filterdropdown form{position: absolute;top:calc(100%+0.5rem);left: 0;width: 260px;display: flex;flex-direction: column;gap: 0.75rem;
+background-color: white;padding: 1rem;border-radius: 12px;box-shadow: 0 4px 12px rgba(0,0,0,.2);z-index: 20;}
+.filterdropdown[open] summary{background: #4a1fc0;}
+#largetext{font-size: larger;}
+.cgpadisplay{display: flex;flex-direction: column;background-color: #F3EDFF;color: #5b2bd9;justify-content: center;
+    align-items: center;border-radius: 14px;}
+    .purplebutton{background-color: #5b2bd9;color: white;border-radius: 8px;}
+table{border-collapse: collapse;width: 100%;}
+td{border: 2px solid #F3EDFF;text-align: center;}
+.buttonrow{border: none;}
+th{background-color: #F3EDFF;color: #5b2bd9;}
+button{border: none;padding: 7px;}
+.dashbutton{background-color: #5b2bd9;color: white;border-radius: 11px;}
+.divider{display: none;}
+.courseform{display: flex;flex-direction: column;justify-content: center;align-items: center;min-height: 50vh;}
+.ncourses{display: flex;flex-direction: column;justify-content: center;align-items: center;gap: 8px;background-color: #F3EDFF;border-radius: 12px;padding: 10px;
+max-width: 550px;margin:0 auto;}
+.submitbutton{background-color: #5b2bd9;color: #F3EDFF;border-radius: 12px;width: 100%;}
+.formrow{display: flex;align-items: center;}
+.formlabel{width: 150px;flex-shrink: 0;text-align: left;}
+select{border-radius: 4px;padding: 5px;}
+input{border-radius: 5px;border-width: 1px;}
+.addcourseform{display: flex;flex-direction: column;justify-content: center;align-items: center;gap: 8px;
+    margin-top: 8px;padding: 5px;background-color: #F3EDFF;border-radius: 12px;padding: 10px;}
+    .addcourseform .formrow{width: 100%;}
+    .addcourseform .formrow input{width: 100%;}
+    .addcourseform h2{margin: 9px;}
+    .simulatorform{display: flex;flex-direction: column;justify-content: center;align-items: center;
+    background-color: #F3EDFF;border-radius: 12px;padding: 10px; margin: 150px auto;box-sizing: border-box;}
+    .submitbutton2{width: fit-content;background-color: #5b2bd9;color: #F3EDFF;border-radius: 12px;display: block;margin: auto;margin-top: 10px;}
+    .extracoursebutton{width: fit-content;background-color: #5b2bd9;color: #F3EDFF;border-radius: 12px;display: block;margin-left: auto;}
+    .cgpadisplaysimulator{display: grid;grid-template-columns: 1fr;background-color: #F3EDFF;color: #5b2bd9;justify-content: center;
+    align-items: center;border-radius: 14px;padding: 10px;width: fit-content;margin: 16px auto;}
+    .displaywrapper{background-color: white;position: sticky;top: 60px;left: 0;right: 0;z-index: 999;padding: 10px;border-radius: 12px;}
+@media (min-width: 768px) {
+nav{width: 100%;background-color: #F3EDFF;box-sizing: border-box;display: flex;height: 3rem; gap: 5rem;}
+nav a{text-decoration: none;color: #5b2bd9;padding: 0.8rem 0.5rem;border-radius: 12px;display: flex;
+    align-items: center;justify-content: center;text-align: center;;margin-left: 0;}
+nav a:hover{background-color: #5b2bd9;color: white;}
+nav a.active{background-color: #5b2bd9;color: white;}
+header{text-align: right;}
+#logo{margin-left: 3rem;height: 6rem;width: 24rem;}
+.navmenu{display: flex;flex-direction: row;gap: 15rem;align-items: center;}
+.cgpadisplay{max-width: 700px;margin: auto;display: flex;flex-direction: row;justify-content: space-around;}
+.divider{display: block;}
+.loopform{display: grid;grid-template-columns: 1fr 1fr 1fr; gap: 10px;}
+.addcourse .submitbutton{width: 15%;display: block;margin: 16px auto;}
+.simulatorform{width: 500px;}
+} 

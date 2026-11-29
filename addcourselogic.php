@@ -28,7 +28,7 @@ $exists = false;
 if ($semester == "Second"){
     if(empty($level_semester)){ 
         $message = "You must add first semester courses before adding second semester";?>
-        <p><?php echo $message ?></p>
+        <p class="errormessage"><?php echo $message ?></p>
         <?php
         $input_received = false;
     }
@@ -40,16 +40,16 @@ if ($semester == "Second"){
     }
     if (!$exists){
         $message = "You must add first semester courses before adding second semester";?>
-        <p><?php echo $message ?></p>
+        <p class="errormessage"><?php echo $message ?></p>
         <?php
         $input_received = false;
     }
-    else{
-        $diff = $level - $highest_level;
-        if($diff >= 200){
-            echo "<script>alert('You skipped some level(s)\nYour CGPA will only include the courses you've added, so add it when you can')</script>";
-        }
-    }
 }
+}
+else{
+    $diff = $level - $highest_level;
+    if($diff >= 200){
+        $_SESSION['warning'] = "Some earlier levels have no courses yet";
+    }
 }
 }

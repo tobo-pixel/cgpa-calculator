@@ -7,12 +7,11 @@
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
-    <header>Logged in as <?php echo $_SESSION['fullname'] ?></header>
-    <hr>
     <?php require 'navigation.php'; ?>
-    <h1>Welcome <?php echo $_SESSION['username'] ?></h1>
+    <h1>Welcome <?php echo $_SESSION['username'] ?>,</h1>
     <?php
-    $message = "";
+    $message = $_GET['message'] ?? "";
+    $success = $_GET['success'] ?? "";
     if(!isset($_SESSION['username']) || !isset($_SESSION['user_id']) || !isset($_SESSION['fullname'])){
         $message = "Please Login first";
         header("Location: loginpage.php?message=".urlencode($message));
@@ -34,26 +33,6 @@
     while($row = mysqli_fetch_assoc($resultfilter)){
         $levels[] = $row['level'];
     }
-    ?>
-    <form method="GET" action="">
-    <label for="level">Level</label>
-    <select name="level" id="level">
-    <option value="">--Choose Level--</option>
-    <?php foreach($levels as $level){ ?>
-        <option value="<?php echo $level?>"><?php echo $level?></option>
-    <?php
-    }?>
-    </select>
-    <label for="semester">Semester</label>
-    <select name="semester" id="semester">
-    <option value="">--Choose Semester--</option>
-    <option value="First">First</option>
-    <option value="Second">Second</option>
-    </select>
-    <button type="submit">Filter</button>
-    </form>
-    <p><?php echo $message ?></p>
-    <?php
     if(mysqli_num_rows($result) == 0){
         echo "No Courses added yet";
     }
@@ -61,22 +40,55 @@
         require 'grade.php';
         include 'gpa_logic.php';
         include 'class.php';?>
-        <h2><?php echo "CGPA: " . cgpa($user_id)[2] ?></h2>
-        <h3><?php echo degree(cgpa($user_id)[2]) ?></h3>
+        <div class="cgpadisplay">
+        <div id="cgpa"><h2><?php echo "Your CGPA<br><span id='largetext'>" . cgpa($user_id)[2] . "</span>/5.0" ?></h2></div>
+        <div class="divider">|<br>|</div>
+        <div id="degree"><h2><?php echo degree(cgpa($user_id)[2]) ?></h2></div>
+        </div><br>
+        <details class="filterdropdown">
+        <summary>Filter</summary>
+        <form method="GET" action="">
+        <label for="level">Level</label>
+        <select name="level" id="level">
+        <option value="">--Choose Level--</option>
+        <?php foreach($levels as $level){ ?>
+            <option value="<?php echo $level?>"><?php echo $level?></option>
         <?php
+        }?>
+        </select>
+        <label for="semester">Semester</label>
+        <select name="semester" id="semester">
+        <option value="">--Choose Semester--</option>
+        <option value="First">First</option>
+        <option value="Second">Second</option>
+        </select>
+        <button type="submit" id="filterbutton">Filter</button>
+        </form>
+        </details>
+        <?php if($message !== ""){ ?>
+        <p class="errormessage"><?php echo $message ?></p>
+        <?php }
+        if($success !== ""){ ?>
+        <p class="successmessage"><?php echo $success ?></p>
+        <?php
+        }
+        if(isset($_SESSION['warning'])){?>
+        <p class="warningmessage"><?php echo $_SESSION['warning'] ?></p>
+        <?php
+        unset($_SESSION['warning']);}
     while($row = mysqli_fetch_assoc($result)){
         if($row['level'] != $current_level || $row['semester']!= $current_semester){
             if($current_level !== "" && $current_semester !== ""){?>
                 </tbody></table>
-                <h3>Semester GPA: <?php echo semester_gpa($user_id,$current_level,$current_semester) ?></h3>
+                <h3 class="purpletext">Semester GPA: <?php echo semester_gpa($user_id,$current_level,$current_semester) ?></h3>
                 <?php 
                 if($current_level !== $row['level']){?>
-                    <h3><?php echo $current_level . " Level GPA: " . level_gpa($user_id,$current_level) ?></h3>
+                    <h3 class="purpletext"><?php echo $current_level . " Level GPA: " . level_gpa($user_id,$current_level) ?></h3>
                 <?php
                 }
             }?>
             <table>
-            <caption><h3><?php echo ($row['level'])." Level ".($row['semester'])." Semester" ?></h3></caption>
+            <caption class="purpletext"><h3><?php echo ($row['level'])." Level ".($row['semester'])." Semester" ?></h3></caption>
             <thead>
             <tr>
             <th>Course Code</th>
@@ -100,8 +112,8 @@
                 $courseCode =  htmlspecialchars($row['course_code']);
                 $units = htmlspecialchars($row['units']);
                 $score = htmlspecialchars($row['score']);?>
-                <td><form method="POST" action="dashboard_buttons.php"><button type="submit" name="edit" value="<?php echo $courseCode . "," . $units . "," . $score . "," . $user_id . "," . $current_level . "," . $current_semester?>">Edit</button></form></td>
-                <td><form method="POST" action="delete_course.php"><button type="submit" name="delete" value="<?php echo $courseCode . "," . $user_id . "," . $current_level . "," . $current_semester?>" onclick="return confirm('Are you sure you want to delete <?php echo $courseCode ?>?')">Delete</button></form></td>
+                <td class="buttonrow" ><form method="POST" action="dashboard_buttons.php"><button class="dashbutton" type="submit" name="edit" value="<?php echo $courseCode . "," . $units . "," . $score . "," . $user_id . "," . $current_level . "," . $current_semester?>">Edit</button></form></td>
+                <td class="buttonrow"><form method="POST" action="delete_course.php"><button class="dashbutton" type="submit" name="delete" value="<?php echo $courseCode . "," . $user_id . "," . $current_level . "," . $current_semester?>" onclick="return confirm('Are you sure you want to delete <?php echo $courseCode ?>?')">Delete</button></form></td>
             </tr>
     <?php
     }

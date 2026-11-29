@@ -1,4 +1,6 @@
 <?php $current = basename($_SERVER['PHP_SELF']) ?>
+<header>Logged in as <?php echo $_SESSION['fullname'] ?></header>
+<hr>
 <div class="navmenu">
 <img src="logo.png" id="logo">
 <nav>

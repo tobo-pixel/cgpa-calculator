@@ -1,9 +1,18 @@
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+    <title>Add Course</title>
+</head>
 <?php 
 session_start();
 require 'navigation.php';
 require 'database_connection.php';
+$inputs_received = false;
 $duplicate = null;
 require 'addcourselogic.php';
+if(isset($_GET['level']) && isset($_GET['semester']) && isset($_GET['courses']) && isset($_GET['formbutton'])){
+    $inputs_received = true;
+}
 if (isset($_POST['courseCode']) && isset($_POST['units'])){
     $empty =false;
     $duplicate = false;
@@ -35,7 +44,8 @@ if (isset($_POST['courseCode']) && isset($_POST['units'])){
                 if(in_array($row['course_id'],$duplicate_row)){
                     continue;
                 }
-                echo $row['course_code'] . " already exists for ". $row['semester'] ." Semester";
+                ?><p class="errormessage"><?php echo $row['course_code'] . " already exists for ". $row['semester'] ." Semester"?></p>
+                <?php
                 $duplicate = true;
                 $duplicate_row[] = $row['course_id'];
             }
@@ -45,8 +55,8 @@ if (isset($_POST['courseCode']) && isset($_POST['units'])){
                 if(in_array($n,$duplicate_index)){
                     continue;
                 }
-                $duplicate = true;
-                echo "Duplicate Course: " . strtoupper(trim($courseCodes[$n])); 
+                $duplicate = true;?>
+                <p class="errormessage"><?php echo "Duplicate Course: " . strtoupper(trim($courseCodes[$n]));?></p><?php 
                 $duplicate_index[] = $i;?>
                 <br>
                 <?php
@@ -70,15 +80,18 @@ if (isset($_POST['courseCode']) && isset($_POST['units'])){
             mysqli_stmt_execute($stmt);
         }
         require 'gpa_logic.php';
-
-        echo cgpa($user_id)[2];?>
-        <script>alert("<?php echo "CGPA: " . cgpa($user_id)[2] . "/5.0" ?>")</script>
+        echo $_SESSION['warning'];
+        $inputs_received = false;
+        $success = "Courses successfully added";
+        header("Location: dashboard.php?success=" . urlencode($success));
+        exit()?>
     <?php }
 }
-if (!$duplicate){
+if (!$duplicate && !$inputs_received){
 ?>
-<form method="GET" action="">
-    <label for="level">Level: </label>
+<form method="GET" action="" class="courseform">
+    <div class="ncourses">
+    <div class="formrow"><label class="formlabel" for="level">Level: </label>
     <select name="level" id="level" required>
         <option value="">--Pick Level--</option>
         <option value="100">100 Level</option>
@@ -87,31 +100,38 @@ if (!$duplicate){
         <option value="400">400 Level</option>
         <option value="500">500 Level</option>
         <option value="600">600 Level</option>
-    </select>
-    <label for="semester">Semester: </label>
+    </select></div>
+    <div class="formrow"><label class="formlabel" for="semester">Semester: </label>
     <select name="semester" id="semester" required>
         <option value="">--Pick Semester--</option>
         <option value="First">First Semester</option>
         <option value="Second">Second Semester</option>
-    </select>
-    <label for="courses">Number of Courses</label>
-    <input type="number" name="courses" id="courses" required>
-    <button type="submit">Submit</button>
+    </select></div>
+    <div class="formrow"><label class="formlabel" for="courses">Number of Courses:</label>
+    <input type="number" name="courses" id="courses" required></div>
+    <button type="submit" class="submitbutton" name="formbutton">Submit</button>
+</div>
 </form>
 <?php
+$duplicate = true;
 }
 else{?>
-<form method="POST" action="">
+<form method="POST" action="" class="addcourse">
+    <div class="loopform">
     <?php for($n=0;$n<$courses;$n++){ ?>
-        <label for="courseCode"><?php echo ($n+1) . ". "  ?>Course Code</label>
-        <input type="text" id="courseCode" name="courseCode[]" required>
-        <label for="units">Units</label>
-        <input type="number" id="units" name="units[]" min="0" required>
-        <label for="score">Score(over 100)</label>
-        <input type="number" id="score" name="score[]" min="0" max="100">
+    <div class="addcourseform">
+        <h2 class="purpletext"><?php echo $n+1?></h2>
+        <div class="formrow"><label class="formlabel" for="courseCode">Course Code</label>
+        <input type="text" id="courseCode" name="courseCode[]" required></div>
+        <div class="formrow"><label class="formlabel" for="units">Units</label>
+        <input type="number" id="units" name="units[]" min="0" required></div>
+        <div class="formrow"><label class="formlabel" for="score">Score(over 100)</label>
+        <input type="number" id="score" name="score[]" min="0" max="100"></div>
+    </div>
 <?php
     }?>
-    <button type="submit">Add Courses</button>
+    </div>
+    <button type="submit" class="submitbutton">Add Courses</button>
 </form>
 <?php
 }
