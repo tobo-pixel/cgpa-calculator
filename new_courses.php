@@ -5,13 +5,17 @@
 </head>
 <?php 
 session_start();
+require 'auth_check.php';
 require 'navigation.php';
 require 'database_connection.php';
 $inputs_received = false;
 $duplicate = null;
+$errmessage = "";
 require 'addcourselogic.php';
 if(isset($_GET['level']) && isset($_GET['semester']) && isset($_GET['courses']) && isset($_GET['formbutton'])){
-    $inputs_received = true;
+    if($_GET['courses'] < 0){$errmessage = "Only positive numbers allowed";}
+    else{
+    $inputs_received = true;}
 }
 if (isset($_POST['courseCode']) && isset($_POST['units'])){
     $empty =false;
@@ -64,6 +68,7 @@ if (isset($_POST['courseCode']) && isset($_POST['units'])){
         }
     }
     if (!$empty && !$duplicate){
+        $success = true;
         $user_id = $_SESSION['user_id'];
         $sql = "INSERT INTO courses (user_id,course_code,units,score,level,semester) VALUES(?,?,?,?,?,?)";
         $stmt = mysqli_prepare($conn,$sql);
@@ -77,20 +82,30 @@ if (isset($_POST['courseCode']) && isset($_POST['units'])){
             else{
                 $score = (float) $scores[$n];
             }
-            mysqli_stmt_execute($stmt);
+            if($unit < 0 || $score < 0){
+            echo "<p class='errormessage'>Can't have negative scores or units</p>";
+            $success = false;
+            break;
+            }
+            else{
+            mysqli_stmt_execute($stmt);}
         }
+        if($success){
         require 'gpa_logic.php';
         echo $_SESSION['warning'];
         $inputs_received = false;
         $success = "Courses successfully added";
         header("Location: dashboard.php?success=" . urlencode($success));
-        exit()?>
-    <?php }
+        exit();
+    }
+        }
 }
 if (!$duplicate && !$inputs_received){
 ?>
 <form method="GET" action="" class="courseform">
     <div class="ncourses">
+    <?php if($errmessage !== ""){ ?>
+    <p class="errormessage"><?php echo $errmessage ?></p><?php } ?>
     <div class="formrow"><label class="formlabel" for="level">Level: </label>
     <select name="level" id="level" required>
         <option value="">--Pick Level--</option>
@@ -108,7 +123,7 @@ if (!$duplicate && !$inputs_received){
         <option value="Second">Second Semester</option>
     </select></div>
     <div class="formrow"><label class="formlabel" for="courses">Number of Courses:</label>
-    <input type="number" name="courses" id="courses" required></div>
+    <input type="number" name="courses" id="courses" required min="0"></div>
     <button type="submit" class="submitbutton" name="formbutton">Submit</button>
 </div>
 </form>
@@ -124,13 +139,14 @@ else{?>
         <div class="formrow"><label class="formlabel" for="courseCode">Course Code</label>
         <input type="text" id="courseCode" name="courseCode[]" required></div>
         <div class="formrow"><label class="formlabel" for="units">Units</label>
-        <input type="number" id="units" name="units[]" min="0" required></div>
+        <input type="number" id="units" name="units[]"  min="0" required></div>
         <div class="formrow"><label class="formlabel" for="score">Score(over 100)</label>
-        <input type="number" id="score" name="score[]" min="0" max="100"></div>
+        <input type="number" id="score" name="score[]"  min="0" max="100"></div>
     </div>
 <?php
     }?>
     </div>
+    <br>
     <button type="submit" class="submitbutton">Add Courses</button>
 </form>
 <?php

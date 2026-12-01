@@ -5,15 +5,15 @@ $errmessage = "Passwords do not match";
 header("Location: signuppage.php?errmessage=" . urlencode($errmessage));
 exit();
 }
-$firstname = strtoupper(trim($_POST['firstname']));
+$firstname = ucwords(strtolower(trim($_POST['firstname'])));
 if (empty($_POST['middlename'])){
     $middlename = null;
 }
 else{
-    $middlename = strtoupper(trim($_POST['middlename']));
+    $middlename = ucwords(strtolower(trim($_POST['middlename'])));
 }
-$lastname = strtoupper(trim($_POST['lastname']));
-$username = strtoupper(trim($_POST['username']));
+$lastname = ucwords(strtolower(trim($_POST['lastname'])));
+$username = ucwords(strtolower(trim($_POST['username'])));
 $password = password_hash(trim($_POST['password']), PASSWORD_DEFAULT);
 
 $sqlselect = "SELECT username FROM users WHERE username=?";
@@ -27,7 +27,7 @@ $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, "sssss", $lastname, $firstname, $middlename, $username, $password);
 if(mysqli_stmt_execute($stmt)){
     $errmessage = "Account successfully created";
-    header("Location: loginpage.php?errmessage". urlencode($errmessage));
+    header("Location: loginpage.php?success=". urlencode($errmessage));
     exit();
 }
 else{ 

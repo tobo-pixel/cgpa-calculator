@@ -7,7 +7,7 @@ $_SESSION['courses'] = $_GET['courses'];
 $input_received = true;
 $level = $_SESSION['level'];
 $semester = $_SESSION['semester'];
-$courses = (int) strtoupper(trim($_SESSION['courses']));
+$courses = (int) (trim($_SESSION['courses']));
 $sql = "SELECT level, semester FROM courses WHERE user_id=?
 ORDER BY level, semester";
 $user_id = $_SESSION['user_id'];

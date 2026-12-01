@@ -1,5 +1,6 @@
 <?php
 session_start();
+require 'auth_check.php';
 include 'gpa_logic.php';
 $user = $_SESSION['user_id'];
 $result = cgpa($user);

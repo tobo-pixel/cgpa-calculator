@@ -8,7 +8,9 @@ function cgpa($user_id){
     mysqli_stmt_bind_param($stmt,"i",$user_id);
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
+    $courseCount = 0;
     while($row = mysqli_fetch_assoc($result)) {
+        $courseCount++;
         if ($row['score'] === null){ continue; }
         else{
         if($row['score'] >= 70){$gradePoint = 5;}
@@ -21,9 +23,12 @@ function cgpa($user_id){
         $totalGP += $row['units'] * $gradePoint;
         }
     }
+    if($totalUnits <= 0 ){
+        return [0,0,0.00,$courseCount];
+    }
     $cgpa = $totalGP/$totalUnits;
     $cgpa = number_format($cgpa,2);
-    return [$totalUnits, $totalGP, $cgpa];
+    return [$totalUnits, $totalGP, $cgpa,$courseCount];
 }
 function semester_gpa($user_id, $level, $semester){
     require 'database_connection.php';
@@ -46,6 +51,9 @@ function semester_gpa($user_id, $level, $semester){
         $totalUnits += $row['units'];
         $totalGP += $row['units'] * $gradePoint;
         }
+    }
+    if($totalUnits<=0){
+        return "No Scores Yet";
     }
     $gpa = $totalGP/$totalUnits;
     $gpa = number_format($gpa,2);
@@ -73,6 +81,9 @@ function level_gpa($user_id, $level){
         $totalUnits += $row['units'];
         $totalGP += $row['units'] * $gradePoint;
         }
+    }
+    if($totalUnits<=0){
+        return "No scores yet";
     }
     $gpa = $totalGP/$totalUnits;
     $gpa = number_format($gpa,2);

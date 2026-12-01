@@ -59,6 +59,18 @@ input{border-radius: 5px;border-width: 1px;}
     .cgpadisplaysimulator{display: grid;grid-template-columns: 1fr;background-color: #F3EDFF;color: #5b2bd9;justify-content: center;
     align-items: center;border-radius: 14px;padding: 10px;width: fit-content;margin: 16px auto;}
     .displaywrapper{background-color: white;position: sticky;top: 60px;left: 0;right: 0;z-index: 999;padding: 10px;border-radius: 12px;}
+.increase{color: #166534;}
+.decrease{color: #92400e;}
+.same{color: grey;}
+#dialog[open]{border-radius: 12px;width: 80vw;max-width: 500px;padding: 9px;}
+.editwrapper{width: 100%;}
+.editsubmitbutton{width: fit-content;background-color: #5b2bd9;color: #F3EDFF;border-radius: 12px;
+    display: block;margin: auto;margin-top: 10px; width: 50%;}
+.input-wrapper{position: relative;display: flex;align-items: center;gap: 5px;}
+.input-wrapper img{left: 10px;transform: translateY(-10%);}
+.input-wrapper input{padding-left: 5px;}
+.filter-button{display: flex;align-items: center;justify-content: center;}
+.filter-button img{height: 18px;width: 18px;}
 @media (min-width: 768px) {
 nav{width: 100%;background-color: #F3EDFF;box-sizing: border-box;display: flex;height: 3rem; gap: 5rem;}
 nav a{text-decoration: none;color: #5b2bd9;padding: 0.8rem 0.5rem;border-radius: 12px;display: flex;
@@ -73,4 +85,5 @@ header{text-align: right;}
 .loopform{display: grid;grid-template-columns: 1fr 1fr 1fr; gap: 10px;}
 .addcourse .submitbutton{width: 15%;display: block;margin: 16px auto;}
 .simulatorform{width: 500px;}
+.editsubmitbutton{width: 30%;}
 } 

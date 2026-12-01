@@ -7,6 +7,7 @@
 <script src="addcourse.js"></script>
 <?php 
 session_start();
+require 'auth_check.php';
 require 'navigation.php';
 include 'gpa_logic.php';
 require 'class.php';
@@ -29,7 +30,7 @@ if(isset($_GET['courses'])){?>
     }?>
         </div>
 </form>
-<button type="button" onclick="addcourse()" class="extracoursebutton">+Add Another Course</button>
+<button type="button" onclick="addcourse()" class="extracoursebutton">+  Add Another Course</button>
 <?php } 
 else{?>
 <form method="GET" action="">

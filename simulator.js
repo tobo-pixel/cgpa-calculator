@@ -7,7 +7,7 @@ function updateCGPA(){
     for(let i = 0;i<units.length;i++){
         let score = parseFloat(scores[i].value);
         let unit = parseFloat(units[i].value);
-        if(isNaN(unit) || isNaN(score)){
+        if(isNaN(unit) || isNaN(score) || score<0 || unit<0 || score>100){
             continue;
         }
         if(score >= 70){gradePoint = 5;}
@@ -25,12 +25,29 @@ function updateCGPA(){
         let parts = text.split(",");
         let db_totalUnits = parseFloat(parts[0]);
         let db_totalGP = parseFloat(parts[1]);
+        const origcgpa = (db_totalGP/db_totalUnits).toFixed(2);
         totalUnits += db_totalUnits;
         totalGP += db_totalGP;
         let cgpa = totalGP/totalUnits;
         cgpa = cgpa.toFixed(2);
-        document.getElementById("displayCGPA").textContent = "CGPA: " + cgpa;
+        let arrow = "";
+        let styling = "";
+        let diff = Math.abs(cgpa - origcgpa).toFixed(2);
+        if (cgpa > origcgpa){arrow = "chevron-up.svg";
+            styling = "increase";
+        }
+        else if(cgpa < origcgpa){arrow = "chevron-down.svg"
+            styling = "decrease";
+        }
+        else{arrow = "minus.svg"
+            styling = "same";
+        }
+        fetch(`icons/${arrow}`)
+        .then(response => response.text())
+        .then(svg => {
+        document.getElementById("displayCGPA").innerHTML = `<div>CGPA:  ${cgpa} <span class="${styling}"><sub>${svg}${diff}</sub></span></div>`;
     })
+})
 }
 const form = document.getElementById("course_form");
 form.addEventListener("input", updateCGPA);

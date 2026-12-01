@@ -3,7 +3,7 @@ session_start();
 
 require 'database_connection.php';
 
-$username = strtoupper(trim($_POST["username"]));
+$username = ucwords(strtolower(trim($_POST["username"])));
 $password = trim($_POST["password"]);
 
 $sql = "SELECT * FROM users WHERE username = ?";

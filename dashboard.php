@@ -7,20 +7,15 @@
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
-    <?php require 'navigation.php'; ?>
+    <?php 
+    require 'auth_check.php';
+    require 'navigation.php'; ?>
     <h1>Welcome <?php echo $_SESSION['username'] ?>,</h1>
     <?php
     $message = $_GET['message'] ?? "";
     $success = $_GET['success'] ?? "";
-    if(!isset($_SESSION['username']) || !isset($_SESSION['user_id']) || !isset($_SESSION['fullname'])){
-        $message = "Please Login first";
-        header("Location: loginpage.php?message=".urlencode($message));
-        exit();
-    }
-    require 'database_connection.php';?>
-    <?php
+    require 'database_connection.php';
     $user_id = $_SESSION['user_id'];
-    require 'filterlogic.php';
     $current_level = "";
     $current_semester = "";
     $sqlfilter = "SELECT DISTINCT level FROM courses WHERE user_id=? 
@@ -33,20 +28,24 @@
     while($row = mysqli_fetch_assoc($resultfilter)){
         $levels[] = $row['level'];
     }
-    if(mysqli_num_rows($result) == 0){
-        echo "No Courses added yet";
-    }
-    else{
         require 'grade.php';
         include 'gpa_logic.php';
         include 'class.php';?>
         <div class="cgpadisplay">
+        <?php if(cgpa($user_id)[3] == 0){ ?>
+        <div id="cgpa"><h2><?php echo "No Courses Added"?></h2></div>
+        <?php  }
+        elseif(cgpa($user_id)[0] == 0){ ?>
+        <div id="cgpa"><h2><?php echo "No Scores Added"?></h2></div>
+        <?php }
+        else{?>
         <div id="cgpa"><h2><?php echo "Your CGPA<br><span id='largetext'>" . cgpa($user_id)[2] . "</span>/5.0" ?></h2></div>
         <div class="divider">|<br>|</div>
         <div id="degree"><h2><?php echo degree(cgpa($user_id)[2]) ?></h2></div>
+        <?php } ?>
         </div><br>
         <details class="filterdropdown">
-        <summary>Filter</summary>
+        <summary class="filter-button">Filter  <img src="icons/funnel (1).svg"></summary>
         <form method="GET" action="">
         <label for="level">Level</label>
         <select name="level" id="level">
@@ -65,7 +64,9 @@
         <button type="submit" id="filterbutton">Filter</button>
         </form>
         </details>
-        <?php if($message !== ""){ ?>
+        <?php 
+        require 'filterlogic.php';
+        if($message !== ""){ ?>
         <p class="errormessage"><?php echo $message ?></p>
         <?php }
         if($success !== ""){ ?>
@@ -112,21 +113,17 @@
                 $courseCode =  htmlspecialchars($row['course_code']);
                 $units = htmlspecialchars($row['units']);
                 $score = htmlspecialchars($row['score']);?>
-                <td class="buttonrow" ><form method="POST" action="dashboard_buttons.php"><button class="dashbutton" type="submit" name="edit" value="<?php echo $courseCode . "," . $units . "," . $score . "," . $user_id . "," . $current_level . "," . $current_semester?>">Edit</button></form></td>
-                <td class="buttonrow"><form method="POST" action="delete_course.php"><button class="dashbutton" type="submit" name="delete" value="<?php echo $courseCode . "," . $user_id . "," . $current_level . "," . $current_semester?>" onclick="return confirm('Are you sure you want to delete <?php echo $courseCode ?>?')">Delete</button></form></td>
+                <td class="buttonrow" ><form method="POST" action="dashboard_buttons.php"><button class="dashbutton" type="submit" name="edit" value="<?php echo $courseCode . "," . $units . "," . $score . "," . $user_id . "," . $current_level . "," . $current_semester?>" >Edit</button></form></td>
+                <td class="buttonrow"><form method="POST" action="delete_course.php"><button class="dashbutton" type="submit" name="delete" value="<?php echo $courseCode . "," . $user_id . "," . $current_level . "," . $current_semester?>" onclick="return confirm('Are you sure you want to delete <?php echo $courseCode ?>?')">Delete</button></button></form></td>
             </tr>
     <?php
     }
     if($current_level !== ""){ ?>
         </tbody></table>
-        <h3>Semester GPA: <?php echo semester_gpa($user_id,$current_level,$current_semester) ?></h3>
-    <?php
+        <h3 class="purpletext">Semester GPA: <?php echo semester_gpa($user_id,$current_level,$current_semester) ?></h3>
+        <h3 class="purpletext"><?php echo $current_level . " Level GPA: " . level_gpa($user_id,$current_level) ?></h3>
+                <?php
         }
-    else{?>
-            <p>No Courses Added</p>
-        <?php 
-        } 
-    }
     ?>
     </body>
 </html>

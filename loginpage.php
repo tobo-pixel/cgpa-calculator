@@ -10,7 +10,12 @@
         $message = "";
         if(isset($_GET['message'])){
             $message = $_GET['message'];
-        } ?>
+        } 
+        $success = "";
+        if(isset($_GET['success'])){
+            $success = $_GET['success'];
+        }
+        ?>
         <div class="logindetails">
         <h2>Sign in</h2>
         <hr>
@@ -18,10 +23,17 @@
         <?php
         if($message !== ""){?>
         <p class="errormessage"><?php echo htmlspecialchars($message) ?></p>
+        <?php }
+        if($success !== ""){?>
+        <p class="successmessage"><?php echo htmlspecialchars($success) ?></p>
         <?php } ?>
         <form class="forminputs" method="POST" action="authentication.php">
-            <input type="text" name="username" placeholder="&#128100  Username" class="logintextbox" required>
-            <input type="password" name="password" placeholder="&#123274  Password" class="logintextbox" required>
+            <div class="input-wrapper">
+            <img src="icons/user-round.svg">
+            <input type="text" name="username" placeholder="Username" class="logintextbox" required></div>
+            <div class="input-wrapper">
+            <img src="icons/lock.svg">
+            <input type="password" name="password" placeholder="Password" class="logintextbox" required></div>
             <button class="inputbutton" type="submit">Login</button>
         </form>
         <br>
