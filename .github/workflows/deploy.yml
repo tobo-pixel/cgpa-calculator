@@ -22,5 +22,5 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           port: 21
           protocol: ftp
-          server-dir: /htdocs/
+          server-dir: /cgpaapp/htdocs/
           local-dir: ./
