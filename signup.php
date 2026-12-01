@@ -5,14 +5,7 @@ $errmessage = "Passwords do not match";
 header("Location: signuppage.php?errmessage=" . urlencode($errmessage));
 exit();
 }
-$firstname = ucwords(strtolower(trim($_POST['firstname'])));
-if (empty($_POST['middlename'])){
-    $middlename = null;
-}
-else{
-    $middlename = ucwords(strtolower(trim($_POST['middlename'])));
-}
-$lastname = ucwords(strtolower(trim($_POST['lastname'])));
+$fullname = ucwords(strtolower(trim($_POST['fullname'])));
 $username = ucwords(strtolower(trim($_POST['username'])));
 $password = password_hash(trim($_POST['password']), PASSWORD_DEFAULT);
 
@@ -22,9 +15,9 @@ mysqli_stmt_bind_param($stmtselect,"s",$username);
 mysqli_stmt_execute($stmtselect);
 $resultselect = mysqli_stmt_get_result($stmtselect);
 if(mysqli_num_rows($resultselect) == 0){
-$sql = "INSERT INTO users(lastname, firstname, middlename, username, hashed_password) VALUES(?, ?, ?, ?, ?)";
+$sql = "INSERT INTO users(fullname, username, hashed_password) VALUES(?, ?, ?)";
 $stmt = mysqli_prepare($conn, $sql);
-mysqli_stmt_bind_param($stmt, "sssss", $lastname, $firstname, $middlename, $username, $password);
+mysqli_stmt_bind_param($stmt, "sss", $fullname, $username, $password);
 if(mysqli_stmt_execute($stmt)){
     $errmessage = "Account successfully created";
     header("Location: loginpage.php?success=". urlencode($errmessage));

@@ -14,8 +14,8 @@ $result = mysqli_stmt_get_result($stmt);
 $user = mysqli_fetch_assoc($result);
 if($user){
     if(password_verify($password, $user['hashed_password'])){
-        $_SESSION['username'] = $user['username'];
-        $_SESSION['fullname'] = trim($user['lastname'] . " " . $user['firstname'] . " " . $user['middlename']);
+        $_SESSION['username'] = trim($user['username']);
+        $_SESSION['fullname'] = trim($user['fullname']);
         $_SESSION['user_id'] = $user['user_id'];
         header("Location: dashboard.php");
         exit();
