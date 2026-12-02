@@ -8,7 +8,7 @@ margin:0 auto; background-color: #f1eff9;border-radius: 20px}
 .inputbutton{color: white;background-color: #5b2bd9;display: flex;justify-content: center; align-items: center;width: 100%;
     height: 2.0rem;box-sizing: border-box;border-radius: 999px;}
 .inputtextbox{border-radius: 8px;height: 1.8rem;width: 100%;}
-.logintextbox{border-radius: 8px;height: 1.8rem;}
+.logintextbox{border-radius: 8px;height: 1.8rem;width: 100%;}
 .namerow{display: grid;grid-template-columns: 1fr 1fr;gap: 1.3rem;}
 .purpletext{color: #5b2bd9;}
 .errormessage{background: #fee2e2;color: #991b1b;border-radius: 10px;width: fit-content;padding: 0.3rem;}
@@ -57,7 +57,7 @@ input{border-radius: 5px;border-width: 1px;}
     .submitbutton2{width: fit-content;background-color: #5b2bd9;color: #F3EDFF;border-radius: 12px;display: block;margin: auto;margin-top: 10px;}
     .extracoursebutton{width: fit-content;background-color: #5b2bd9;color: #F3EDFF;border-radius: 12px;display: block;margin-left: auto;}
     .cgpadisplaysimulator{display: grid;grid-template-columns: 1fr;background-color: #F3EDFF;color: #5b2bd9;justify-content: center;
-    align-items: center;border-radius: 14px;padding: 10px;width: fit-content;margin: 16px auto;}
+    align-items: center;border-radius: 14px;padding: 10px;width: fit-content;margin: 16px auto;position: sticky;top: 0;z-index: 10;}
     .displaywrapper{background-color: white;position: sticky;top: 60px;left: 0;right: 0;z-index: 999;padding: 10px;border-radius: 12px;}
 .increase{color: #166534;}
 .decrease{color: #92400e;}
@@ -71,6 +71,12 @@ input{border-radius: 5px;border-width: 1px;}
 .input-wrapper input{padding-left: 5px;}
 .filter-button{display: flex;align-items: center;justify-content: center;}
 .filter-button img{height: 18px;width: 18px;}
+.passwordwrapper{position: relative;width: 100%;}
+.passwordwrapper input{width: 100%;box-sizing: border-box;padding-right: 2.8rem;}
+.passwordwrappersignup{position: relative;flex: 1;min-width: 0;}
+.passwordwrappersignup input{width: 100%;box-sizing: border-box;padding-right: 2.8rem;}
+.eye{position: absolute;right: 0.8rem;top: 50%;transform: translateY(-40%);border: none;background: none;cursor: pointer;} 
+.errorbuttonwrapper{display:flex;flex-direction:column;align-items:flex-end}
 @media (min-width: 768px) {
 nav{width: 100%;background-color: #F3EDFF;box-sizing: border-box;display: flex;height: 3rem; gap: 5rem;}
 nav a{text-decoration: none;color: #5b2bd9;padding: 0.8rem 0.5rem;border-radius: 12px;display: flex;

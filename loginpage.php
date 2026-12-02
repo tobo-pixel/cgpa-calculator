@@ -33,12 +33,14 @@
             <input type="text" name="username" placeholder="Username" class="logintextbox" required></div>
             <div class="input-wrapper">
             <img src="icons/lock.svg">
-            <input type="password" name="password" placeholder="Password" class="logintextbox" required></div>
+            <div class="passwordwrapper"><input id="password" type="password" name="password" placeholder="Password" class="logintextbox" required>
+            <button type="button" class="eye"><img src="icons/eye-off.svg" alt="show password"></button></div></div>
             <button class="inputbutton" type="submit">Login</button>
         </form>
         <br>
         <hr>
         <p class="purpletext">Don't have an account?<a href="signuppage.php">Sign up</a></p>
         </div>
+        <script src="showpassword.js" defer></script>
     </body>
 </html>

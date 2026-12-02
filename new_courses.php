@@ -14,6 +14,7 @@ $errmessage = "";
 require 'addcourselogic.php';
 if(isset($_GET['level']) && isset($_GET['semester']) && isset($_GET['courses']) && isset($_GET['formbutton'])){
     if($_GET['courses'] < 0){$errmessage = "Only positive numbers allowed";}
+    elseif($_GET['courses'] > 15){$errmessage = "You can only add max 15 courses at once";}
     else{
     $inputs_received = true;}
 }
@@ -123,7 +124,7 @@ if (!$duplicate && !$inputs_received){
         <option value="Second">Second Semester</option>
     </select></div>
     <div class="formrow"><label class="formlabel" for="courses">Number of Courses:</label>
-    <input type="number" name="courses" id="courses" required min="0"></div>
+    <input type="number" name="courses" id="courses" required min="0" max="15"></div>
     <button type="submit" class="submitbutton" name="formbutton">Submit</button>
 </div>
 </form>

@@ -26,14 +26,19 @@
                 <input type="text" name="username" placeholder="Username" class="inputtextbox" required></div>
             <div class="input-wrapper">
                 <img src="icons/lock.svg">
-                <input type="password" name="password" class="inputtextbox" placeholder="Password" required></div>
+                <div class="passwordwrappersignup">
+                <input id="password" type="password" name="password" class="inputtextbox" placeholder="Password" required>
+                <button type="button" class="eye"><img src="icons/eye-off.svg" alt="show password"></button></div></div>
             <div class="input-wrapper">
                 <img src="icons/lock.svg">
-                <input type="password" name="confirmpassword" class="inputtextbox" placeholder="Confirm Password" required><br><br></div>
+                <div class="passwordwrappersignup">
+                <input id="password" type="password" name="confirmpassword" class="inputtextbox" placeholder="Confirm Password" required>
+                <button type="button" class="eye"><img src="icons/eye-off.svg" alt="show password"></button></div></div>
             <button type="submit" class="inputbutton">Sign Up</button>
         </form>
         <br><hr>
         <p>Already have an account?<a href="loginpage.php">Log in</a></p>
         </div>
+        <script src="showpassword.js" defer></script>
     </body>
 </html>
