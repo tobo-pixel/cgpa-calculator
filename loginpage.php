@@ -2,7 +2,8 @@
 <html lang="en">
     <head>
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Login page</title>
+        <meta name="description" content="Log in to your account to access your academic dashboard, track your GPA and manage your courses">
+        <title>Login - CGPA Calculator</title>
         <link rel="stylesheet" href="style.css">
     </head>
     <body class="inputbody">
@@ -39,7 +40,7 @@
         </form>
         <br>
         <hr>
-        <p class="purpletext">Don't have an account?<a href="signuppage.php">Sign up</a></p>
+        <p>Don't have an account?<a class="purpletext" href="signuppage.php">Sign up</a></p>
         </div>
         <script src="showpassword.js" defer></script>
     </body>

@@ -2,7 +2,8 @@
 <html>
     <head>
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Signup</title>
+        <meta name="description" content="A student focused CGPA calculator based on Nigerian 4.0 system that helps to manage courses, calculate semester and level GPAs, track your cumulative academic performance and simulate future result to see how different scores affect your CGPA">
+        <title>Create Account - CGPA Calculator</title>
         <link rel="stylesheet" href="style.css">
     </head>
     <body class="inputbody">

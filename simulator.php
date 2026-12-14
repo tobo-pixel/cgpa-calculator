@@ -1,7 +1,7 @@
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="style.css">
-    <title>Simulator</title>
+    <title>Grade Simulator - CGPA Calculator</title>
 </head>
 <body>
 <script src="addcourse.js"></script>

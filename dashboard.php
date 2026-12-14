@@ -3,7 +3,9 @@
 <html>
     <head>
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Homepage</title>
+        <meta name="description" content="Manage your courses, view your semester and level gpa, track your cgpa and simulate future academic results">
+        <meta name="robots" content="noindex, nofollow">
+        <title>My Academic Dashboard - CGPA calculator</title>
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
@@ -38,8 +40,9 @@
         elseif(cgpa($user_id)[0] == 0){ ?>
         <div id="cgpa"><h2><?php echo "No Scores Added"?></h2></div>
         <?php }
-        else{?>
-        <div id="cgpa"><h2><?php echo "Your CGPA<br><span id='largetext'>" . cgpa($user_id)[2] . "</span>/5.0" ?></h2></div>
+        else{
+        $cgpa = cgpa($user_id)[2]?>
+        <div id="cgpa"><h2><?php echo "Your CGPA<br><span id='largetext' data-value='" . $cgpa . "' class='showcgpaclass'>****</span>/5.0" ?><sup><button type='button' id='showcgpa'><img class='eyeimage' src='icons/eye-off.svg' alt='show cgpa'></button></sup></h2></div>
         <div class="divider">|<br>|</div>
         <div id="degree"><h2><?php echo degree(cgpa($user_id)[2]) ?></h2></div>
         <?php } ?>
@@ -81,15 +84,25 @@
         if($row['level'] != $current_level || $row['semester']!= $current_semester){
             if($current_level !== "" && $current_semester !== ""){?>
                 </tbody></table>
-                <h3 class="purpletext">Semester GPA: <?php echo semester_gpa($user_id,$current_level,$current_semester) ?></h3>
-                <?php 
-                if($current_level !== $row['level']){?>
-                    <h3 class="purpletext"><?php echo $current_level . " Level GPA: " . level_gpa($user_id,$current_level) ?></h3>
+                </div>
+                <?php $semester_cgpa = semester_gpa($user_id,$current_level,$current_semester) ?>
+                <h3 class="purpletext" class="showcgpaclass">Semester GPA: <?php echo '<span class="showcgpaclass" data-value="' . $semester_cgpa . ' ">****</span>'?></h3>
+                <?php  
+                if($current_level !== $row['level']){
+                    $level_cgpa = level_gpa($user_id,$current_level) ?>
+                    <h3 class="purpletext"><?php echo $current_level . " Level GPA: " . '<span class="showcgpaclass" data-value=" ' . $level_cgpa . '" >****</span>'?></h3>
                 <?php
                 }
-            }?>
+            }
+            $formid = $row['level'] . "," . $row['semester']?>
+            <form id="<?= $formid ?>" method="POST" action="dashboard_buttons.php">
+            </form>
+            <div class="semester-container">
             <table>
-            <caption class="purpletext"><h3><?php echo ($row['level'])." Level ".($row['semester'])." Semester" ?></h3></caption>
+            <caption class="purpletext">
+            <div class="caption"><h3><?php echo ($row['level'])." Level ".($row['semester'])." Semester" ?></h3><sup><button type='button' class='hidegrade'><img class='eyeimagegrade' src='icons/eye.svg' alt='hide grades'></button></sup>
+            <button class="dashbutton" id="captionbutton" type="submit" name="edit_semester" value="<?php echo ($row['level']) . ',' . ($row['semester'])?>" form="<?= $formid ?>">Edit</button></div>
+            </caption>
             <thead>
             <tr>
             <th>Course Code</th>
@@ -104,11 +117,14 @@
             $current_semester = $row['semester'];
         }
     ?>
+            <input type="hidden" name="code[]" value="<?php echo  htmlspecialchars($row['course_code'])?>" form="<?= $formid ?>">
+            <input type="hidden" name="units[]" value="<?php echo  htmlspecialchars($row['units'])?>" form="<?= $formid ?>">
+            <input type="hidden" name="score[]" value="<?php echo  htmlspecialchars($row['score'])?>" form="<?= $formid ?>">
             <tr>
                 <td><?php echo htmlspecialchars($row['course_code']) ?></td>
                 <td><?php echo htmlspecialchars($row['units']) ?></td>
-                <td><?php echo htmlspecialchars($row['score']) ?></td>
-                <td><?php echo grade(htmlspecialchars($row['score'])) ?></td>
+                <td class="score" data-value="<?php echo htmlspecialchars($row['score']) ?>"><?php echo htmlspecialchars($row['score']) ?></td>
+                <td class="score" data-value="<?php echo grade(htmlspecialchars($row['score'])) ?>"><?php echo grade(htmlspecialchars($row['score'])) ?></td>
                 <?php 
                 $courseCode =  htmlspecialchars($row['course_code']);
                 $units = htmlspecialchars($row['units']);
@@ -120,10 +136,16 @@
     }
     if($current_level !== ""){ ?>
         </tbody></table>
-        <h3 class="purpletext">Semester GPA: <?php echo semester_gpa($user_id,$current_level,$current_semester) ?></h3>
-        <h3 class="purpletext"><?php echo $current_level . " Level GPA: " . level_gpa($user_id,$current_level) ?></h3>
+        </div>
+        <?php 
+        $semester_cgpa2 = semester_gpa($user_id,$current_level,$current_semester);
+        $level_cgpa2 =  level_gpa($user_id,$current_level)?>
+        <h3 class="purpletext">Semester GPA: <?php echo '<span class="showcgpaclass" data-value="' . $semester_cgpa2 . '">****</span>' ?></h3>
+        <h3 class="purpletext"><?php echo $current_level . " Level GPA: " . '<span class="showcgpaclass" data-value="' . $level_cgpa2 . '">****</span>' ?></h3>
                 <?php
         }
     ?>
+    <script src="hidecgpa.js"></script>
+    <script src="hidegrades.js"></script>
     </body>
 </html>
