@@ -44,7 +44,7 @@
         $cgpa = cgpa($user_id)[2]?>
         <div id="cgpa"><h2><?php echo "Your CGPA<br><span id='largetext' data-value='" . $cgpa . "' class='showcgpaclass'>****</span>/5.0" ?><sup><button type='button' id='showcgpa'><img class='eyeimage' src='icons/eye-off.svg' alt='show cgpa'></button></sup></h2></div>
         <div class="divider">|<br>|</div>
-        <div id="degree"><h2><?php echo degree(cgpa($user_id)[2]) ?></h2></div>
+        <div id="degree"><h2 class="showcgpaclass" data-value="<?php echo degree(cgpa($user_id)[2]) ?>">****</h2></div>
         <?php } ?>
         </div><br>
         <details class="filterdropdown">
